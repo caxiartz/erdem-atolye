@@ -1,0 +1,30 @@
+{
+  "aciklama": "İstediğiniz desen, isim ya da çizimle elle boyanmış telefon kılıfları. Her biri tek üretiliyor.",
+  "isler": [
+    {
+      "ad": "Kişiye özel seri",
+      "olcu": "3 kılıf",
+      "gorsel": ""
+    },
+    {
+      "ad": "Yaprak deseni",
+      "olcu": "iPhone",
+      "gorsel": ""
+    },
+    {
+      "ad": "Gün batımı",
+      "olcu": "Samsung",
+      "gorsel": ""
+    },
+    {
+      "ad": "Geometrik",
+      "olcu": "iPhone",
+      "gorsel": ""
+    },
+    {
+      "ad": "Soyut",
+      "olcu": "Xiaomi",
+      "gorsel": ""
+    }
+  ]
+}

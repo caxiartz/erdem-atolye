@@ -1,0 +1,30 @@
+{
+  "aciklama": "Hediye, koleksiyon ya da mekân için kişiye özel figür ve küçük heykeller. Malzeme, boyut ve süre işe göre değişiyor.",
+  "isler": [
+    {
+      "ad": "Büst çalışması",
+      "olcu": "32 cm",
+      "gorsel": ""
+    },
+    {
+      "ad": "Hediye figür",
+      "olcu": "18 cm",
+      "gorsel": ""
+    },
+    {
+      "ad": "Masa figürü",
+      "olcu": "24 cm",
+      "gorsel": ""
+    },
+    {
+      "ad": "İkili figür",
+      "olcu": "20 cm",
+      "gorsel": ""
+    },
+    {
+      "ad": "Koleksiyon",
+      "olcu": "15 cm",
+      "gorsel": ""
+    }
+  ]
+}

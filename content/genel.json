@@ -1,0 +1,49 @@
+{
+  "marka": "Erdem Atölye",
+  "eposta": "erdem@ornek.com",
+  "instagram": "erdem.atolye",
+  "telefon": "0 5xx xxx xx xx",
+  "whatsapp": "905000000000",
+  "slaytlar": [
+    {
+      "sekme": "Hakkımızda",
+      "ust": "Hakkımızda",
+      "satir1": "Elle yapılan,",
+      "satir2": "*kişiye özel* işler.",
+      "aciklama": "Duvar resimleri, figürler ve boyalı telefon kılıfları. Her işi sizin için baştan tasarlıyor, elle üretiyoruz.",
+      "buton": "Bizi tanıyın",
+      "sayfa": "hakkimizda",
+      "gorsel": ""
+    },
+    {
+      "sekme": "Duvar",
+      "ust": "Duvar resmi",
+      "satir1": "Boş duvarlar",
+      "satir2": "*hikâye* anlatsın.",
+      "aciklama": "Tasarımı VR gözlükle duvara birebir yansıtıyor, o görüntüye bakarak sprey ve fırçayla boyuyoruz.",
+      "buton": "Duvarları görün",
+      "sayfa": "duvar",
+      "gorsel": ""
+    },
+    {
+      "sekme": "Figür",
+      "ust": "Heykel ve figür",
+      "satir1": "Elde şekillenen",
+      "satir2": "*figürler.*",
+      "aciklama": "Hediye, koleksiyon ya da mekân için kişiye özel figür ve küçük heykeller.",
+      "buton": "Figürleri görün",
+      "sayfa": "figur",
+      "gorsel": ""
+    },
+    {
+      "sekme": "Kılıf",
+      "ust": "Telefon kılıfı",
+      "satir1": "Cebinizde",
+      "satir2": "*tek* bir tasarım.",
+      "aciklama": "İstediğiniz desen, isim ya da çizimle elle boyanmış telefon kılıfları.",
+      "buton": "Kılıfları görün",
+      "sayfa": "kilif",
+      "gorsel": ""
+    }
+  ]
+}

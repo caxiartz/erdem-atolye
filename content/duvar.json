@@ -1,0 +1,30 @@
+{
+  "aciklama": "Ev, kafe, ofis ve okul duvarları için mekâna özel duvar resimleri. Tasarımı VR gözlükle duvarın üstüne birebir yansıtıyor, o görüntüye bakarak sprey ve fırçayla boyuyoruz.",
+  "isler": [
+    {
+      "ad": "Kafe duvarı, Kadıköy",
+      "olcu": "6,0 × 3,0 m",
+      "gorsel": ""
+    },
+    {
+      "ad": "Çocuk odası",
+      "olcu": "3,2 × 2,6 m",
+      "gorsel": ""
+    },
+    {
+      "ad": "Ofis girişi",
+      "olcu": "4,5 × 2,8 m",
+      "gorsel": ""
+    },
+    {
+      "ad": "Gözlükten görünüm",
+      "olcu": "VR",
+      "gorsel": ""
+    },
+    {
+      "ad": "Bahçe duvarı",
+      "olcu": "8,0 × 2,2 m",
+      "gorsel": ""
+    }
+  ]
+}

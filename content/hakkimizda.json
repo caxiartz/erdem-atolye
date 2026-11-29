@@ -1,0 +1,37 @@
+{
+  "giris": "Bir duvar, bir figür ya da bir telefon kılıfı. Hangisi olursa olsun, işe hep aynı soruyla başlıyoruz: Bunu kim görecek, ne hissetmeli?",
+  "paragraflar": [
+    "Atölyeyi Erdem kurdu. Üniversitede okurken duvar resmiyle başladı, zamanla figür ve kılıf işleri de eklendi.",
+    "Duvarlarda VR gözlükle çalışıyoruz: tasarımı duvara yansıtıp o görüntüyü takip ederek boyuyoruz. Böylece onayladığınız çizim duvara aynen geçiyor.",
+    "Her iş elle ve tek tek yapılıyor. Seri üretim yok."
+  ],
+  "kurulus": "2024",
+  "bolge": "İstanbul",
+  "is_sayisi": "20+ iş",
+  "sss": [
+    {
+      "soru": "Fiyat nasıl belirleniyor?",
+      "cevap": "Duvarda ölçü, tasarımın ayrıntısı, yüzeyin durumu ve çalışma yüksekliği fiyatı belirliyor. Figür ve kılıfta boyut ve detay önemli. En hızlısı, bir fotoğraf ve yaklaşık ölçüyle bize yazmanız."
+    },
+    {
+      "soru": "VR gözlükle boyamak ne işe yarıyor?",
+      "cevap": "Onayladığınız tasarımı gözlükle duvarın üstünde gerçek boyutunda görüyoruz ve o görüntüyü takip ederek boyuyoruz. Böylece oranlar kaymıyor, çizim duvara aynen geçiyor."
+    },
+    {
+      "soru": "Bir duvar resmi ne kadar sürer?",
+      "cevap": "Küçük bir oda duvarı genelde birkaç gün sürüyor. Büyük cephelerde süre ölçüye ve hava durumuna göre değişiyor. Tasarım onayından sonra net bir tarih veriyoruz."
+    },
+    {
+      "soru": "Dış cephedeki resim ne kadar dayanır?",
+      "cevap": "Dış cephe boyaları ve koruyucu vernikle yıllarca rengini koruyor. Güneşe çok açık duvarlarda hangi malzemeyi kullanacağımızı keşifte konuşuyoruz."
+    },
+    {
+      "soru": "Hangi şehirlerde çalışıyorsunuz?",
+      "cevap": "Duvar işleri için İstanbul ve çevresindeyiz. Diğer şehirler için projeye göre konuşabiliriz."
+    },
+    {
+      "soru": "Kılıf, figür ve tabloları kargoyla gönderiyor musunuz?",
+      "cevap": "Evet, iyi paketleyip Türkiye'nin her yerine kargoyla gönderiyoruz."
+    }
+  ]
+}

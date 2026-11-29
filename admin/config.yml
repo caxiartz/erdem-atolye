@@ -1,0 +1,82 @@
+# Yönetim paneli ayarları (Decap CMS). Panel: siteadresi/admin
+backend:
+  name: git-gateway
+  branch: main
+locale: tr
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: sayfalar
+    label: Site içeriği
+    editor: { preview: false }
+    files:
+      - name: genel
+        label: Genel bilgiler ve giriş
+        file: content/genel.json
+        fields:
+          - { name: marka, label: Site adı, widget: string }
+          - { name: eposta, label: E-posta, widget: string }
+          - { name: instagram, label: "Instagram kullanıcı adı (@ olmadan)", widget: string }
+          - { name: telefon, label: Telefon (görünen hali), widget: string }
+          - { name: whatsapp, label: "WhatsApp numarası (90 ile başlayan, boşluksuz, örn. 905321234567)", widget: string }
+          - name: slaytlar
+            label: Ana sayfa giriş görselleri
+            widget: list
+            allow_add: false
+            summary: "{{fields.sekme}}"
+            fields:
+              - { name: sekme, label: Alttaki sekme adı, widget: string }
+              - { name: ust, label: Küçük üst yazı, widget: string }
+              - { name: satir1, label: Başlık 1. satır, widget: string }
+              - { name: satir2, label: "Başlık 2. satır (sarı yazılacak kelimeyi *yıldız* içine alın)", widget: string }
+              - { name: aciklama, label: Açıklama, widget: text }
+              - { name: buton, label: Buton yazısı, widget: string }
+              - { name: sayfa, label: Butonun gittiği sayfa, widget: select, options: [hakkimizda, duvar, figur, kilif, galeri, iletisim] }
+              - { name: gorsel, label: Arka plan fotoğrafı, widget: image, required: false }
+      - name: hakkimizda
+        label: Hakkımızda ve SSS
+        file: content/hakkimizda.json
+        fields:
+          - { name: giris, label: Büyük giriş cümlesi, widget: text }
+          - { name: paragraflar, label: Paragraflar, widget: list, field: { name: p, label: Paragraf, widget: text } }
+          - { name: kurulus, label: Kuruluş yılı, widget: string }
+          - { name: bolge, label: Bölge, widget: string }
+          - { name: is_sayisi, label: Tamamlanan iş, widget: string }
+          - name: sss
+            label: Sıkça sorulan sorular
+            widget: list
+            summary: "{{fields.soru}}"
+            fields:
+              - { name: soru, label: Soru, widget: string }
+              - { name: cevap, label: Cevap, widget: text }
+      - name: duvar
+        label: Duvar resmi işleri
+        file: content/duvar.json
+        fields: &isler
+          - { name: aciklama, label: Sayfa açıklaması, widget: text }
+          - name: isler
+            label: Önceki işler (ilk sıradaki büyük görünür)
+            widget: list
+            summary: "{{fields.ad}}"
+            fields:
+              - { name: ad, label: İşin adı, widget: string }
+              - { name: olcu, label: "Ölçü / not (örn. 6,0 × 3,0 m)", widget: string, required: false }
+              - { name: gorsel, label: Fotoğraf, widget: image, required: false }
+      - { name: figur, label: Heykel ve figür işleri, file: content/figur.json, fields: *isler }
+      - { name: kilif, label: Telefon kılıfı işleri, file: content/kilif.json, fields: *isler }
+      - name: tablolar
+        label: Galeri (tablolar)
+        file: content/tablolar.json
+        fields:
+          - name: tablolar
+            label: Tablolar
+            widget: list
+            summary: "{{fields.ad}} — {{fields.durum}}"
+            fields:
+              - { name: ad, label: Tablonun adı, widget: string }
+              - { name: teknik, label: "Teknik (örn. Tuval üzerine akrilik)", widget: string, required: false }
+              - { name: olcu, label: "Ölçü (örn. 50 × 70 cm)", widget: string, required: false }
+              - { name: fiyat, label: "Fiyat (örn. ₺4.500). Boş kalırsa 'Fiyat için yazın' görünür", widget: string, required: false }
+              - { name: durum, label: Durum, widget: select, options: ["Satılık", "Satıldı"], default: "Satılık" }
+              - { name: gorsel, label: Fotoğraf, widget: image, required: false }

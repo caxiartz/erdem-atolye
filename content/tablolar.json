@@ -1,0 +1,52 @@
+{
+  "tablolar": [
+    {
+      "ad": "Kıyı",
+      "teknik": "Tuval üzerine akrilik",
+      "olcu": "50 × 70 cm",
+      "fiyat": "",
+      "durum": "Satılık",
+      "gorsel": ""
+    },
+    {
+      "ad": "Yaprak dökümü",
+      "teknik": "Tuval üzerine akrilik",
+      "olcu": "40 × 50 cm",
+      "fiyat": "",
+      "durum": "Satılık",
+      "gorsel": ""
+    },
+    {
+      "ad": "Kemerler",
+      "teknik": "Tuval üzerine sprey",
+      "olcu": "60 × 80 cm",
+      "fiyat": "",
+      "durum": "Satıldı",
+      "gorsel": ""
+    },
+    {
+      "ad": "Gece",
+      "teknik": "Tuval üzerine akrilik",
+      "olcu": "50 × 50 cm",
+      "fiyat": "",
+      "durum": "Satılık",
+      "gorsel": ""
+    },
+    {
+      "ad": "Bahçe",
+      "teknik": "Kâğıt üzerine guaj",
+      "olcu": "30 × 40 cm",
+      "fiyat": "",
+      "durum": "Satılık",
+      "gorsel": ""
+    },
+    {
+      "ad": "Sıcak duvar",
+      "teknik": "Tuval üzerine akrilik",
+      "olcu": "70 × 100 cm",
+      "fiyat": "",
+      "durum": "Satıldı",
+      "gorsel": ""
+    }
+  ]
+}
