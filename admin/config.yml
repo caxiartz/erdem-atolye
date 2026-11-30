@@ -53,9 +53,10 @@ collections:
       - name: duvar
         label: Duvar resmi işleri
         file: content/duvar.json
-        fields: &isler
-          - { name: aciklama, label: Sayfa açıklaması, widget: text }
-          - name: isler
+        fields:
+          - &aciklama { name: aciklama, label: Sayfa açıklaması, widget: text }
+          - &islerf
+            name: isler
             label: Önceki işler (ilk sıradaki büyük görünür)
             widget: list
             summary: "{{fields.ad}}"
@@ -63,8 +64,17 @@ collections:
               - { name: ad, label: İşin adı, widget: string }
               - { name: olcu, label: "Ölçü / not (örn. 6,0 × 3,0 m)", widget: string, required: false }
               - { name: gorsel, label: Fotoğraf, widget: image, required: false }
-      - { name: figur, label: Heykel ve figür işleri, file: content/figur.json, fields: *isler }
-      - { name: kilif, label: Telefon kılıfı işleri, file: content/kilif.json, fields: *isler }
+          - name: once_sonra
+            label: "Önce / Sonra fotoğrafları (boşsa örnek çizimler görünür)"
+            widget: list
+            required: false
+            summary: "{{fields.ad}}"
+            fields:
+              - { name: ad, label: "Mekânın adı (örn. Kafe duvarı)", widget: string }
+              - { name: once, label: Önceki hali, widget: image }
+              - { name: sonra, label: Boyandıktan sonra, widget: image }
+      - { name: figur, label: Heykel ve figür işleri, file: content/figur.json, fields: [*aciklama, *islerf] }
+      - { name: kilif, label: Telefon kılıfı işleri, file: content/kilif.json, fields: [*aciklama, *islerf] }
       - name: tablolar
         label: Galeri (tablolar)
         file: content/tablolar.json

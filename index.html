@@ -364,7 +364,9 @@ footer .wrap { padding-block: 1.2rem 1.6rem; display: flex; justify-content: spa
 }
 /* Önce / Sonra */
 .ba { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--card); user-select: none; touch-action: pan-y; }
-.ba canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ba .ba-b, .ba .ba-a { position: absolute; inset: 0; }
+.ba .ba-b > *, .ba .ba-a > * { width: 100%; height: 100%; display: block; object-fit: cover; }
+.ba-tabs { margin-bottom: 1rem; }
 .ba .after { clip-path: inset(0 0 0 var(--cut, 50%)); }
 .ba .bar { position: absolute; top: 0; bottom: 0; left: var(--cut, 50%); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15); pointer-events: none; }
 .ba .bar::after { content: ""; position: absolute; top: 50%; left: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.3); }
@@ -580,9 +582,10 @@ footer .wrap { padding-block: 1.2rem 1.6rem; display: flex; justify-content: spa
         <p class="label">Önce / Sonra</p>
         <div><h2>Aynı duvar, <em>iki hali</em></h2><p>Çizgiyi sağa sola kaydırıp duvarın boyamadan önceki ve sonraki halini karşılaştırın.</p></div>
       </div>
+      <div class="ba-tabs filters" id="baTabs" role="group" aria-label="Önce ve sonra örnekleri"></div>
       <div class="ba" id="ba" style="--cut:50%">
-        <canvas data-kind="bare" data-seed="1" aria-hidden="true"></canvas>
-        <canvas class="after" data-kind="mural" data-seed="3" aria-hidden="true"></canvas>
+        <div class="ba-b"></div>
+        <div class="ba-a after"></div>
         <span class="tag l">Önce</span><span class="tag r">Sonra</span>
         <div class="bar"></div>
         <input type="range" min="0" max="100" value="50" aria-label="Önce ve sonra karşılaştırma çizgisi">
@@ -982,7 +985,91 @@ footer .wrap { padding-block: 1.2rem 1.6rem; display: flex; justify-content: spa
     const px = w * 0.86; x.fillStyle = "#c9b8a0"; x.fillRect(px - w * 0.03, fy - h * 0.11, w * 0.06, h * 0.11);
     x.fillStyle = "#3f6b4f"; for (let i = 0; i < 9; i++) { x.save(); x.translate(px, fy - h * 0.11); x.rotate(-1.1 + i * 0.27); x.beginPath(); x.ellipse(0, -h * 0.1, w * 0.012, h * 0.1, 0, 0, Math.PI * 2); x.fill(); x.restore(); }
   }
-  const kinds = { mural, figure, case: phoneCase, about, painting, bare, room };
+  // Önce / sonra için gerçekçi mekân sahneleri (gerçek fotoğraflar gelene kadar)
+  const SCENES = [
+    { ad: "Kafe duvarı", wall: "#cfc6b8", floor: ["#6b4f3a", "#4a3628"], ceil: "#2a2826", fy: 0.78, cy: 0.12, mz: [0, 0.12, 0.72, 0.78], mseed: 3, kind: "cafe" },
+    { ad: "Çocuk odası", wall: "#e6e1d6", floor: ["#c9b08f", "#a88d6c"], ceil: "#f2efe8", fy: 0.8, cy: 0.06, mz: [0.12, 0.12, 0.88, 0.62], mseed: 4, kind: "kid" },
+    { ad: "Ofis girişi", wall: "#c9ccce", floor: ["#8d9196", "#6a6e73"], ceil: "#e9eaea", fy: 0.8, cy: 0.1, mz: [0.3, 0.18, 0.94, 0.72], mseed: 2, kind: "office" },
+    { ad: "Bahçe duvarı", wall: "#bdb6aa", floor: ["#5f7d45", "#45602f"], ceil: null, fy: 0.82, cy: 0.3, mz: [0.04, 0.36, 0.96, 0.8], mseed: 6, kind: "garden" },
+    { ad: "Salon", wall: "#ddd8cf", floor: ["#9a7b5c", "#6e5440"], ceil: "#efece6", fy: 0.8, cy: 0.05, mz: [0, 0.05, 1, 0.8], mseed: 5, kind: "living" }
+  ];
+  function scene(x, w, h, n, after) {
+    const S = SCENES[(n - 1) % SCENES.length], R = rng(n * 7 + 3), fy = h * S.fy, cy = h * S.cy;
+    // gökyüzü ya da tavan
+    if (S.kind === "garden") {
+      const g = x.createLinearGradient(0, 0, 0, cy); g.addColorStop(0, "#8fb6d9"); g.addColorStop(1, "#dbe7ef");
+      x.fillStyle = g; x.fillRect(0, 0, w, cy + 2);
+      x.fillStyle = "rgba(255,255,255,.7)"; for (let i = 0; i < 4; i++) { x.beginPath(); x.ellipse(R() * w, cy * (0.2 + R() * 0.5), w * 0.06, cy * 0.1, 0, 0, Math.PI * 2); x.fill(); }
+    }
+    // duvar
+    x.save(); x.beginPath(); x.rect(0, cy, w, fy - cy); x.clip();
+    plaster(x, w, h, S.wall, R);
+    if (S.kind === "garden") { x.strokeStyle = "rgba(0,0,0,.08)"; x.lineWidth = 1; for (let i = 1; i < 12; i++) { x.beginPath(); x.moveTo(w * i / 12, cy); x.lineTo(w * i / 12, fy); x.stroke(); } x.fillStyle = "#a59e92"; x.fillRect(0, cy, w, h * 0.03); }
+    const [m0, m1, m2, m3] = S.mz, mx = w * m0, my = h * m1, mw = w * (m2 - m0), mh = h * (m3 - m1);
+    if (after) {
+      x.save(); x.beginPath(); x.rect(mx, my, mw, mh); x.clip(); x.translate(mx, my);
+      mural(x, mw, mh, S.mseed); x.restore();
+      x.globalCompositeOperation = "multiply"; plaster(x, w, h, "#ffffff", rng(n)); x.globalCompositeOperation = "source-over";
+    } else {
+      for (let i = 0; i < 6; i++) { x.fillStyle = `rgba(80,70,55,${0.04 + R() * 0.05})`; x.beginPath(); x.ellipse(mx + R() * mw, my + R() * mh, 18 + R() * w * 0.06, 8 + R() * h * 0.05, R(), 0, Math.PI * 2); x.fill(); }
+      x.strokeStyle = "rgba(60,55,50,.3)"; x.lineWidth = 1; let px = mx + R() * mw, py = my + mh * 0.2; x.beginPath(); x.moveTo(px, py); for (let k = 0; k < 7; k++) { px += (R() - 0.45) * 18; py += 6 + R() * 12; x.lineTo(px, py); } x.stroke();
+    }
+    x.restore();
+    // tavan
+    if (S.ceil) {
+      x.fillStyle = S.ceil; x.fillRect(0, 0, w, cy);
+      x.fillStyle = "rgba(0,0,0,.12)"; x.fillRect(0, cy - 2, w, 3);
+    }
+    // zemin, perspektif çizgileriyle
+    const fg = x.createLinearGradient(0, fy, 0, h); fg.addColorStop(0, S.floor[0]); fg.addColorStop(1, S.floor[1]);
+    x.fillStyle = fg; x.fillRect(0, fy, w, h - fy);
+    if (S.kind !== "garden") {
+      x.fillStyle = "rgba(255,255,255,.55)"; x.fillRect(0, fy - h * 0.018, w, h * 0.018);
+      x.strokeStyle = S.kind === "office" ? "rgba(255,255,255,.12)" : "rgba(0,0,0,.14)"; x.lineWidth = 1;
+      for (let i = -10; i <= 20; i++) { x.beginPath(); x.moveTo(w * 0.5 + (i - 5) * w * 0.035, fy); x.lineTo(w * 0.5 + (i - 5) * w * 0.16, h); x.stroke(); }
+      if (S.kind === "office") for (let k = 1; k < 4; k++) { const yy = fy + (h - fy) * (k * k) / 12; x.beginPath(); x.moveTo(0, yy); x.lineTo(w, yy); x.stroke(); }
+    } else {
+      x.fillStyle = "rgba(30,50,20,.35)"; for (let i = 0; i < 300; i++) x.fillRect(R() * w, fy + R() * (h - fy), 1.5, 3 + R() * 4);
+      x.fillStyle = "#8a8378"; x.fillRect(0, fy - h * 0.012, w, h * 0.012);
+    }
+    // mekâna göre eşyalar
+    const sh = (cx, wd) => { x.fillStyle = "rgba(0,0,0,.22)"; x.beginPath(); x.ellipse(cx, fy + h * 0.035, wd, h * 0.02, 0, 0, Math.PI * 2); x.fill(); };
+    if (S.kind === "cafe") {
+      for (let i = 0; i < 3; i++) { const lx = w * (0.22 + i * 0.25); x.strokeStyle = "#111"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(lx, 0); x.lineTo(lx, h * 0.3); x.stroke();
+        x.fillStyle = "#1c1c1c"; x.beginPath(); x.moveTo(lx - w * 0.03, h * 0.34); x.lineTo(lx + w * 0.03, h * 0.34); x.lineTo(lx + w * 0.012, h * 0.3); x.lineTo(lx - w * 0.012, h * 0.3); x.fill();
+        const gl = x.createRadialGradient(lx, h * 0.36, 0, lx, h * 0.36, w * 0.12); gl.addColorStop(0, "rgba(255,214,150,.55)"); gl.addColorStop(1, "rgba(255,214,150,0)"); x.fillStyle = gl; x.fillRect(lx - w * 0.12, h * 0.3, w * 0.24, h * 0.25); }
+      x.fillStyle = "#5a3e2b"; x.fillRect(w * 0.72, fy - h * 0.3, w * 0.3, h * 0.3); x.fillStyle = "#3b281c"; x.fillRect(w * 0.7, fy - h * 0.31, w * 0.32, h * 0.025);
+      for (let i = 0; i < 2; i++) { const tx = w * (0.18 + i * 0.28); sh(tx, w * 0.07); x.fillStyle = "#2b2b2b"; x.fillRect(tx - 2, fy - h * 0.18, 4, h * 0.2); x.fillStyle = "#3a2a1e"; x.beginPath(); x.ellipse(tx, fy - h * 0.18, w * 0.06, h * 0.015, 0, 0, Math.PI * 2); x.fill();
+        for (const s of [-1, 1]) { const ccx = tx + s * w * 0.075; x.fillStyle = "#1f1f1f"; x.fillRect(ccx - w * 0.018, fy - h * 0.12, w * 0.036, h * 0.012); x.fillRect(ccx - w * 0.016, fy - h * 0.12, 2, h * 0.14); x.fillRect(ccx + w * 0.014, fy - h * 0.12, 2, h * 0.14); x.fillRect(ccx + s * w * 0.016 - 1, fy - h * 0.24, 3, h * 0.12); } }
+    } else if (S.kind === "kid") {
+      sh(w * 0.3, w * 0.2); x.fillStyle = "#f6f3ee"; x.fillRect(w * 0.1, fy - h * 0.16, w * 0.4, h * 0.12); x.fillStyle = "#9fc2d6"; x.fillRect(w * 0.1, fy - h * 0.2, w * 0.4, h * 0.06);
+      x.fillStyle = "#fff"; x.beginPath(); x.ellipse(w * 0.15, fy - h * 0.21, w * 0.04, h * 0.025, 0, 0, Math.PI * 2); x.fill();
+      x.fillStyle = "#d9c7a4"; x.fillRect(w * 0.08, fy - h * 0.3, w * 0.015, h * 0.3); x.fillRect(w * 0.505, fy - h * 0.22, w * 0.015, h * 0.22);
+      x.fillStyle = "#e8b4a0"; x.beginPath(); x.ellipse(w * 0.62, fy + h * 0.1, w * 0.17, h * 0.05, 0, 0, Math.PI * 2); x.fill();
+      x.fillStyle = "#e9c46a"; x.fillRect(w * 0.76, fy - h * 0.14, w * 0.1, h * 0.14); x.fillStyle = "#2338c9"; x.beginPath(); x.arc(w * 0.72, fy - h * 0.03, h * 0.03, 0, Math.PI * 2); x.fill();
+    } else if (S.kind === "office") {
+      for (let i = 0; i < 3; i++) { x.fillStyle = "#fff"; x.fillRect(w * (0.15 + i * 0.28), cy * 0.45, w * 0.18, cy * 0.15); }
+      sh(w * 0.15, w * 0.1); x.fillStyle = "#f2f2f2"; x.fillRect(w * 0.04, fy - h * 0.2, w * 0.22, h * 0.2); x.fillStyle = "#2b2f36"; x.fillRect(w * 0.03, fy - h * 0.215, w * 0.24, h * 0.02);
+      x.fillStyle = "#222"; x.fillRect(w * 0.12, fy - h * 0.3, w * 0.06, h * 0.08);
+      x.fillStyle = "#c9b8a0"; x.fillRect(w * 0.86, fy - h * 0.1, w * 0.06, h * 0.1);
+      x.fillStyle = "#3f6b4f"; for (let i = 0; i < 9; i++) { x.save(); x.translate(w * 0.89, fy - h * 0.1); x.rotate(-1 + i * 0.25); x.beginPath(); x.ellipse(0, -h * 0.12, w * 0.01, h * 0.12, 0, 0, Math.PI * 2); x.fill(); x.restore(); }
+    } else if (S.kind === "garden") {
+      x.fillStyle = "#4b3a2a"; x.fillRect(w * 0.9, cy - h * 0.05, w * 0.025, fy - cy + h * 0.05);
+      x.fillStyle = "#3f6b3a"; for (let i = 0; i < 7; i++) { x.beginPath(); x.arc(w * (0.86 + R() * 0.12), cy - h * (0.02 + R() * 0.18), w * 0.06, 0, Math.PI * 2); x.fill(); }
+      x.fillStyle = "#527a3e"; for (let i = 0; i < 6; i++) { x.beginPath(); x.ellipse(w * (0.08 + i * 0.15), fy, w * 0.05, h * 0.05, 0, Math.PI, 0); x.fill(); }
+    } else {
+      sh(w * 0.5, w * 0.24); const sx = w * 0.29, sw = w * 0.42, sy = fy - h * 0.2;
+      x.fillStyle = "#3d4a5c"; x.fillRect(sx, sy, sw, h * 0.13); x.fillRect(sx - w * 0.02, sy + h * 0.05, sw + w * 0.04, h * 0.12);
+      x.fillStyle = "#c97f5f"; x.fillRect(sx + sw * 0.08, sy + h * 0.01, w * 0.06, h * 0.06); x.fillStyle = "#e9c46a"; x.fillRect(sx + sw * 0.78, sy + h * 0.01, w * 0.06, h * 0.06);
+      x.fillStyle = "#2c3644"; x.fillRect(sx + sw * 0.02, fy - h * 0.035, w * 0.012, h * 0.035); x.fillRect(sx + sw * 0.96, fy - h * 0.035, w * 0.012, h * 0.035);
+      x.fillStyle = "#1c1c1c"; x.fillRect(w * 0.12, fy - h * 0.42, 3, h * 0.42); x.fillStyle = "#f2e6cf"; x.beginPath(); x.moveTo(w * 0.09, fy - h * 0.42); x.lineTo(w * 0.155, fy - h * 0.42); x.lineTo(w * 0.14, fy - h * 0.5); x.lineTo(w * 0.105, fy - h * 0.5); x.fill();
+    }
+    // ışık ve köşe gölgesi
+    const lg = x.createRadialGradient(w * 0.2, h * 0.15, 0, w * 0.4, h * 0.4, w * 0.95); lg.addColorStop(0, "rgba(255,248,230,.18)"); lg.addColorStop(1, "rgba(0,0,0,.28)");
+    x.fillStyle = lg; x.fillRect(0, 0, w, h);
+  }
+  const sceneB = (x, w, h, n) => scene(x, w, h, n, false), sceneA = (x, w, h, n) => scene(x, w, h, n, true);
+  const kinds = { mural, figure, case: phoneCase, about, painting, bare, room, sceneA, sceneB };
   function draw(c) { const f = fit(c); if (f) kinds[c.dataset.kind](f[0], f[1], f[2], +c.dataset.seed || 1); }
 
 
@@ -1055,7 +1142,29 @@ footer .wrap { padding-block: 1.2rem 1.6rem; display: flex; justify-content: spa
 
   // Önce / Sonra kaydırıcı
   const ba = document.getElementById("ba");
-  if (ba) ba.querySelector("input").addEventListener("input", e => ba.style.setProperty("--cut", e.target.value + "%"));
+  if (ba) {
+    const inp = ba.querySelector("input"), tabsEl = document.getElementById("baTabs");
+    inp.addEventListener("input", () => ba.style.setProperty("--cut", inp.value + "%"));
+    // Panelden önce/sonra fotoğrafı eklenmişse onlar, yoksa örnek sahneler gösterilir
+    const real = (typeof D !== "undefined" && Array.isArray(D.once_sonra) ? D.once_sonra : []).filter(o => o.once && o.sonra);
+    const items = real.length ? real.map(o => ({ ad: o.ad, once: o.once, sonra: o.sonra })) : SCENES.map((sc, i) => ({ ad: sc.ad, n: i + 1 }));
+    const put = (el, src, kind, n, alt) => {
+      el.innerHTML = "";
+      if (src) { const im = new Image(); im.src = src; im.alt = alt; el.appendChild(im); }
+      else { const c = document.createElement("canvas"); c.dataset.kind = kind; c.dataset.seed = n; c.setAttribute("aria-hidden", "true"); el.appendChild(c); draw(c); }
+    };
+    function pick(i) {
+      const it = items[i];
+      [...tabsEl.children].forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+      put(ba.querySelector(".ba-b"), it.once, "sceneB", it.n, it.ad + ", önce");
+      put(ba.querySelector(".ba-a"), it.sonra, "sceneA", it.n, it.ad + ", sonra");
+      inp.value = 50; ba.style.setProperty("--cut", "50%");
+    }
+    items.forEach((it, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = it.ad || ("Örnek " + (i + 1)); b.addEventListener("click", () => pick(i)); tabsEl.appendChild(b); });
+    pick(0);
+    window.addEventListener("hashchange", () => requestAnimationFrame(() => ba.querySelectorAll("canvas").forEach(draw)));
+    window.addEventListener("resize", () => ba.querySelectorAll("canvas").forEach(draw));
+  }
 
   // Duvarında gör: fotoğraf + seçilen tasarım, 4 köşeden perspektif
   const st = document.getElementById("mkStage");
