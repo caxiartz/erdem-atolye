@@ -1,9 +1,9 @@
 {
   "marka": "CaxiArtz",
-  "eposta": "erdem@ornek.com",
-  "instagram": "erdem.atolye",
-  "telefon": "0 5xx xxx xx xx",
-  "whatsapp": "905000000000",
+  "eposta": "caxiartz@gmail.com",
+  "instagram": "caxiartz",
+  "telefon": "0 553 702 9943",
+  "whatsapp": "905537029943",
   "slaytlar": [
     {
       "sekme": "Hakkımızda",
@@ -13,7 +13,7 @@
       "aciklama": "Duvar resimleri, figürler ve boyalı telefon kılıfları. Her işi sizin için baştan tasarlıyor, elle üretiyoruz.",
       "buton": "Bizi tanıyın",
       "sayfa": "hakkimizda",
-      "gorsel": ""
+      "gorsel": "/images/uploads/whatsapp-image-2026-11-30-at-22.21.03.jpeg"
     },
     {
       "sekme": "Duvar",
@@ -23,7 +23,7 @@
       "aciklama": "Tasarımı VR gözlükle duvara birebir yansıtıyor, o görüntüye bakarak sprey ve fırçayla boyuyoruz.",
       "buton": "Duvarları görün",
       "sayfa": "duvar",
-      "gorsel": ""
+      "gorsel": "/images/uploads/sds.jpeg"
     },
     {
       "sekme": "Figür",
