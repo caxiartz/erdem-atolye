@@ -362,6 +362,51 @@ footer .wrap { padding-block: 1.2rem 1.6rem; display: flex; justify-content: spa
   * { animation: none !important; transition: none !important; }
   .intro .curtain { display: none; }
 }
+/* Önce / Sonra */
+.ba { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--card); user-select: none; touch-action: pan-y; }
+.ba canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ba .after { clip-path: inset(0 0 0 var(--cut, 50%)); }
+.ba .bar { position: absolute; top: 0; bottom: 0; left: var(--cut, 50%); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15); pointer-events: none; }
+.ba .bar::after { content: ""; position: absolute; top: 50%; left: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.3); }
+.ba .bar::before { content: "‹ ›"; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-52%); z-index: 1; font: 700 1rem var(--font-body); color: #17191c; letter-spacing: .1em; white-space: nowrap; }
+.ba input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+.ba .tag { position: absolute; top: .8rem; font: 600 .75rem var(--font-mono); letter-spacing: .06em; text-transform: uppercase; background: rgba(0,0,0,.55); color: #fff; padding: .3rem .6rem; border-radius: 999px; pointer-events: none; }
+.ba .tag.l { left: .8rem; } .ba .tag.r { right: .8rem; }
+.ba-note { margin-top: .9rem; color: var(--muted); font-size: .9rem; }
+
+/* Duvarında gör (mockup) */
+.mk { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 1.6rem; align-items: start; }
+@media (max-width: 860px) { .mk { grid-template-columns: minmax(0, 1fr); } }
+.mk-stage { position: relative; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: var(--card); touch-action: none; user-select: none; }
+.mk-stage > img, .mk-stage > canvas.room { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.mk-art { position: absolute; left: 0; top: 0; transform-origin: 0 0; cursor: move; }
+.mk-stage.real .mk-art { mix-blend-mode: multiply; }
+.mk-h { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: #fff; border: 3px solid var(--cobalt); box-shadow: 0 2px 8px rgba(0,0,0,.35); cursor: grab; padding: 0; z-index: 2; }
+.mk-h:active { cursor: grabbing; }
+.mk-stage.clean .mk-h { display: none; }
+.mk-side h3 { font-size: 1rem; margin: 0 0 .7rem; }
+.mk-side .step + .step { margin-top: 1.5rem; }
+.mk-up { width: 100%; justify-content: center; }
+.mk-up input { display: none; }
+.mk-picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.mk-picks button { padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; aspect-ratio: 4 / 3; cursor: pointer; background: var(--card); }
+.mk-picks button[aria-pressed="true"] { border-color: var(--cobalt); }
+.mk-picks canvas { width: 100%; height: 100%; display: block; }
+.mk-own { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 54px; border: 1.5px dashed var(--line); border-radius: 8px; font: 600 .85rem var(--font-body); color: var(--ink); cursor: pointer; background: var(--card) center / cover no-repeat; }
+.mk-own span { font-size: 1.2rem; line-height: 1; }
+.mk-own input { display: none; }
+.mk-own.has { color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.7); border-style: solid; }
+.mk-own[aria-pressed="true"] { border-color: var(--cobalt); border-width: 2px; }
+.mk-side label.row { display: flex; align-items: center; gap: .6rem; font-size: .9rem; margin-top: .6rem; }
+.mk-side input[type=range] { flex: 1; accent-color: var(--cobalt); }
+.mk-tools { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+.mk-tools button { font: 500 .85rem var(--font-body); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: .45rem .9rem; cursor: pointer; }
+.mk-tools button[aria-pressed="true"] { background: var(--ink); color: var(--wall); border-color: var(--ink); }
+.mk-legend { display: grid; grid-template-columns: auto 1fr; gap: .35rem .7rem; margin: 1rem 0 0; font-size: .8rem; line-height: 1.4; }
+.mk-legend dt { font-weight: 600; color: var(--ink); white-space: nowrap; }
+.mk-legend dd { margin: 0; color: var(--muted); }
+.mk-help { color: var(--muted); font-size: .85rem; margin-top: .8rem; }
+.mk-ask { margin-top: 1.5rem; width: 100%; justify-content: center; }
 </style>
 <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
@@ -526,6 +571,67 @@ footer .wrap { padding-block: 1.2rem 1.6rem; display: flex; justify-content: spa
         <li class="hi"><span class="n">3 · VR ile yansıtma</span><h3>Tasarım duvara oturuyor</h3><p>Gözlükle onaylanan tasarımı duvarın üstünde gerçek boyutunda görüp konumunu hizalıyoruz.</p></li>
         <li><span class="n">4 · Boyama</span><h3>Sprey ve fırça</h3><p>Gözlükteki görüntüyü takip ederek çizgileri ve renkleri duvara geçiriyoruz. İsterseniz vernikle bitiriyoruz.</p></li>
       </ol>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Önce / Sonra</p>
+        <div><h2>Aynı duvar, <em>iki hali</em></h2><p>Çizgiyi sağa sola kaydırıp duvarın boyamadan önceki ve sonraki halini karşılaştırın.</p></div>
+      </div>
+      <div class="ba" id="ba" style="--cut:50%">
+        <canvas data-kind="bare" data-seed="1" aria-hidden="true"></canvas>
+        <canvas class="after" data-kind="mural" data-seed="3" aria-hidden="true"></canvas>
+        <span class="tag l">Önce</span><span class="tag r">Sonra</span>
+        <div class="bar"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Önce ve sonra karşılaştırma çizgisi">
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Duvarında gör</p>
+        <div><h2 id="duvarinda-gor">Tasarım sizin duvarınızda <em>nasıl durur?</em></h2><p>Duvarınızın fotoğrafını yükleyin, örneklerden birini seçin ya da kendi beğendiğiniz görseli ekleyin, köşelerden tutup duvara oturtun. Yüklediğiniz fotoğraf sadece denemek içindir.</p></div>
+      </div>
+      <div class="mk">
+        <div class="mk-stage" id="mkStage">
+          <canvas class="room" data-kind="room" data-seed="1" aria-hidden="true"></canvas>
+          <canvas class="mk-art" id="mkArt" width="640" height="420" aria-label="Seçilen tasarım"></canvas>
+        </div>
+        <div class="mk-side">
+          <div class="step">
+            <h3>1 · Duvarınızın fotoğrafı</h3>
+            <label class="btn mk-up">Fotoğraf yükle<input type="file" accept="image/*" id="mkFile"></label>
+            <p class="mk-help">Boyatmak istediğiniz duvarın fotoğrafını çekip yükleyin. Yüklemezseniz örnek bir odada deneyebilirsiniz.</p>
+          </div>
+          <div class="step">
+            <h3>2 · Tasarım seçin ya da kendi görselinizi ekleyin</h3>
+            <div class="mk-picks" id="mkPicks"></div>
+            <p class="mk-help">Hazır örneklerden birini seçin. Aklınızda başka bir resim varsa "Kendi görselin" ile kendi beğendiğiniz görseli ekleyip duvarınızda deneyin.</p>
+          </div>
+          <div class="step">
+            <h3>3 · Duvara oturtun</h3>
+            <label class="row">Saydamlık <input type="range" id="mkOp" min="40" max="100" value="92"></label>
+            <div class="mk-tools">
+              <button type="button" data-mk="fit">Duvara sığdır</button>
+              <button type="button" data-mk="ratio">Oranı düzelt</button>
+              <button type="button" data-mk="center">Ortala</button>
+              <button type="button" data-mk="in" aria-label="Büyüt">Büyüt +</button>
+              <button type="button" data-mk="out" aria-label="Küçült">Küçült −</button>
+            </div>
+            <div class="mk-tools">
+              <button type="button" id="mkReal" aria-pressed="true">Duvar dokusu</button>
+              <button type="button" id="mkClean" aria-pressed="false">Noktaları gizle</button>
+              <button type="button" id="mkReset">Sıfırla</button>
+            </div>
+            <p class="mk-help">Mavi noktaları sürükleyip köşeleri duvarın köşelerine getirin. Tasarımın ortasından tutup taşıyabilirsiniz.</p>
+          </div>
+          <a class="btn mk-ask" id="mkAsk" href="#" target="_blank" rel="noopener">Bu tasarım için WhatsApp'tan yazın</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -848,7 +954,35 @@ footer .wrap { padding-block: 1.2rem 1.6rem; display: flex; justify-content: spa
     mural(x, pw, ph, seed + 10); x.restore();
     x.fillStyle = "rgba(255,255,255,.06)"; x.fillRect(px, py, pw, ph * 0.4);
   }
-  const kinds = { mural, figure, case: phoneCase, about, painting };
+  // Boyanmamış düz duvar (önce görseli)
+  function bare(x, w, h, seed) {
+    const R = rng(seed + 50);
+    plaster(x, w, h, "#d8d4cc", R);
+    const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, "rgba(255,255,255,.12)"); g.addColorStop(1, "rgba(0,0,0,.12)");
+    x.fillStyle = g; x.fillRect(0, 0, w, h);
+    for (let i = 0; i < 5; i++) { x.fillStyle = `rgba(90,80,60,${0.05 + R() * 0.06})`; x.beginPath(); x.ellipse(R() * w, R() * h, 20 + R() * w * 0.08, 10 + R() * h * 0.06, R(), 0, Math.PI * 2); x.fill(); }
+    x.strokeStyle = "rgba(60,55,50,.35)"; x.lineWidth = 1.2;
+    for (let i = 0; i < 2; i++) { let px = R() * w, py = R() * h * 0.5; x.beginPath(); x.moveTo(px, py); for (let k = 0; k < 8; k++) { px += (R() - 0.4) * 22; py += 8 + R() * 16; x.lineTo(px, py); } x.stroke(); }
+  }
+  // Örnek oda (mockup için varsayılan fotoğraf)
+  function room(x, w, h, seed) {
+    const R = rng(seed + 70);
+    plaster(x, w, h, "#e4e0d8", R);
+    const fy = h * 0.8;
+    const fg = x.createLinearGradient(0, fy, 0, h); fg.addColorStop(0, "#9a7b5c"); fg.addColorStop(1, "#6e5440");
+    x.fillStyle = fg; x.fillRect(0, fy, w, h - fy);
+    x.fillStyle = "#f3f1ec"; x.fillRect(0, fy - h * 0.025, w, h * 0.025);
+    const lg = x.createRadialGradient(w * 0.15, h * 0.1, 0, w * 0.15, h * 0.1, w * 0.9); lg.addColorStop(0, "rgba(255,250,235,.25)"); lg.addColorStop(1, "rgba(0,0,0,.18)");
+    x.fillStyle = lg; x.fillRect(0, 0, w, h);
+    // kanepe
+    const sx = w * 0.3, sw = w * 0.42, sy = fy - h * 0.2;
+    x.fillStyle = "#3d4a5c"; x.fillRect(sx, sy, sw, h * 0.13); x.fillRect(sx - w * 0.02, sy + h * 0.05, sw + w * 0.04, h * 0.12);
+    x.fillStyle = "#2c3644"; x.fillRect(sx + sw * 0.02, fy - h * 0.035, w * 0.012, h * 0.035); x.fillRect(sx + sw * 0.96, fy - h * 0.035, w * 0.012, h * 0.035);
+    // bitki
+    const px = w * 0.86; x.fillStyle = "#c9b8a0"; x.fillRect(px - w * 0.03, fy - h * 0.11, w * 0.06, h * 0.11);
+    x.fillStyle = "#3f6b4f"; for (let i = 0; i < 9; i++) { x.save(); x.translate(px, fy - h * 0.11); x.rotate(-1.1 + i * 0.27); x.beginPath(); x.ellipse(0, -h * 0.1, w * 0.012, h * 0.1, 0, 0, Math.PI * 2); x.fill(); x.restore(); }
+  }
+  const kinds = { mural, figure, case: phoneCase, about, painting, bare, room };
   function draw(c) { const f = fit(c); if (f) kinds[c.dataset.kind](f[0], f[1], f[2], +c.dataset.seed || 1); }
 
 
@@ -918,6 +1052,122 @@ footer .wrap { padding-block: 1.2rem 1.6rem; display: flex; justify-content: spa
     const fallback = () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
     try { navigator.clipboard.writeText(txt).then(done, fallback); } catch (e) { fallback(); }
   }));
+
+  // Önce / Sonra kaydırıcı
+  const ba = document.getElementById("ba");
+  if (ba) ba.querySelector("input").addEventListener("input", e => ba.style.setProperty("--cut", e.target.value + "%"));
+
+  // Duvarında gör: fotoğraf + seçilen tasarım, 4 köşeden perspektif
+  const st = document.getElementById("mkStage");
+  if (st) {
+    const art = document.getElementById("mkArt"); let AW = art.width, AH = art.height, own = null;
+    const picks = document.getElementById("mkPicks"), ask = document.getElementById("mkAsk");
+    const DEF = [[0.27, 0.12], [0.77, 0.12], [0.77, 0.55], [0.27, 0.55]];
+    let pts = DEF.map(p => p.slice()), seed = 1, bg = null;
+    const hs = pts.map((_, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "mk-h"; b.setAttribute("aria-label", "Köşe " + (i + 1)); st.appendChild(b); return b; });
+    function paintArt() {
+      if (own && seed === 0) { const k = Math.min(1, 900 / Math.max(own.naturalWidth, own.naturalHeight)); AW = Math.round(own.naturalWidth * k); AH = Math.round(own.naturalHeight * k); }
+      else { AW = 640; AH = 420; }
+      art.width = AW; art.height = AH;
+      const x = art.getContext("2d"); x.clearRect(0, 0, AW, AH);
+      if (own && seed === 0) x.drawImage(own, 0, 0, AW, AH); else mural(x, AW, AH, seed);
+      layout();
+    }
+    // Dikdörtgeni dört noktaya eşleyen homografi
+    function homography(dst) {
+      const src = [[0, 0], [AW, 0], [AW, AH], [0, AH]], A = [], b = [];
+      for (let i = 0; i < 4; i++) {
+        const [X, Y] = src[i], [u, v] = dst[i];
+        A.push([X, Y, 1, 0, 0, 0, -u * X, -u * Y]); b.push(u);
+        A.push([0, 0, 0, X, Y, 1, -v * X, -v * Y]); b.push(v);
+      }
+      for (let c = 0; c < 8; c++) {
+        let m = c; for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[m][c])) m = r;
+        [A[c], A[m]] = [A[m], A[c]]; [b[c], b[m]] = [b[m], b[c]];
+        for (let r = 0; r < 8; r++) if (r !== c) { const f = A[r][c] / A[c][c]; for (let k = c; k < 8; k++) A[r][k] -= f * A[c][k]; b[r] -= f * b[c]; }
+      }
+      const h = b.map((v, i) => v / A[i][i]);
+      return [h[0], h[3], 0, h[6], h[1], h[4], 0, h[7], 0, 0, 1, 0, h[2], h[5], 0, 1];
+    }
+    function layout() {
+      const W = st.clientWidth, Hh = st.clientHeight; if (!W) return;
+      const d = pts.map(([u, v]) => [u * W, v * Hh]);
+      art.style.width = AW + "px"; art.style.height = AH + "px";
+      art.style.transform = "matrix3d(" + homography(d).join(",") + ")";
+      hs.forEach((b, i) => { b.style.left = d[i][0] + "px"; b.style.top = d[i][1] + "px"; });
+    }
+    function drag(el, onMove) {
+      el.addEventListener("pointerdown", e => {
+        e.preventDefault(); el.setPointerCapture(e.pointerId);
+        const r = st.getBoundingClientRect(); let lx = e.clientX, ly = e.clientY;
+        const mv = ev => { onMove((ev.clientX - lx) / r.width, (ev.clientY - ly) / r.height); lx = ev.clientX; ly = ev.clientY; layout(); };
+        const up = () => { el.removeEventListener("pointermove", mv); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up); };
+        el.addEventListener("pointermove", mv); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+      });
+    }
+    const clamp = v => Math.max(-0.2, Math.min(1.2, v));
+    hs.forEach((b, i) => drag(b, (dx, dy) => { pts[i][0] = clamp(pts[i][0] + dx); pts[i][1] = clamp(pts[i][1] + dy); }));
+    drag(art, (dx, dy) => pts.forEach(p => { p[0] = clamp(p[0] + dx); p[1] = clamp(p[1] + dy); }));
+    function setAsk() {
+      ask.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(seed === 0 ? "Merhaba, duvarıma yaptırmak istediğim kendi örnek görselim var. Duvarımın ve görselin fotoğrafını gönderebilirim." : "Merhaba, sitedeki " + seed + " numaralı duvar tasarımıyla ilgileniyorum. Duvarımın fotoğrafını gönderebilirim.");
+    }
+    for (let i = 1; i <= 6; i++) {
+      const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Tasarım " + i); b.setAttribute("aria-pressed", String(i === 1));
+      const c = document.createElement("canvas"); c.width = 180; c.height = 135; b.appendChild(c); picks.appendChild(b);
+      mural(c.getContext("2d"), 180, 135, i);
+      b.addEventListener("click", () => { seed = i; [...picks.children].forEach(o => o.setAttribute("aria-pressed", String(o === b))); paintArt(); setAsk(); });
+    }
+    const ownBtn = document.createElement("label"); ownBtn.className = "mk-own"; ownBtn.setAttribute("aria-pressed", "false");
+    ownBtn.innerHTML = '<span>+</span>Kendi görselin<input type="file" accept="image/*">';
+    picks.appendChild(ownBtn);
+    ownBtn.querySelector("input").addEventListener("change", e => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const img = new Image();
+      img.onload = () => {
+        if (own) URL.revokeObjectURL(own.src); own = img; seed = 0;
+        [...picks.children].forEach(o => o.setAttribute("aria-pressed", String(o === ownBtn)));
+        ownBtn.style.backgroundImage = "url(" + img.src + ")"; ownBtn.classList.add("has");
+        paintArt(); setAsk(); acts.ratio(); layout();
+      };
+      img.src = URL.createObjectURL(f);
+    });
+    document.getElementById("mkFile").addEventListener("change", e => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const url = URL.createObjectURL(f), img = new Image();
+      img.onload = () => {
+        if (bg) { URL.revokeObjectURL(bg.src); bg.remove(); }
+        bg = img; img.alt = "Yüklediğiniz duvar"; st.insertBefore(img, st.firstChild);
+        st.querySelector("canvas.room").hidden = true;
+        st.style.aspectRatio = img.naturalWidth + " / " + img.naturalHeight;
+        requestAnimationFrame(layout);
+      };
+      img.src = url;
+    });
+    const op = document.getElementById("mkOp");
+    op.addEventListener("input", () => art.style.opacity = op.value / 100); art.style.opacity = op.value / 100;
+    const tog = (id, cls) => { const b = document.getElementById(id); b.addEventListener("click", () => { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); st.classList.toggle(cls, on); }); };
+    st.classList.add("real"); tog("mkReal", "real"); tog("mkClean", "clean");
+    const box = () => { const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
+    const rect = (cx, cy, w, h) => [[cx - w / 2, cy - h / 2], [cx + w / 2, cy - h / 2], [cx + w / 2, cy + h / 2], [cx - w / 2, cy + h / 2]];
+    const acts = {
+      fit: () => { pts = rect(0.5, 0.5, 0.94, 0.94); },
+      ratio: () => {
+        const [x0, y0, x1, y1] = box(), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, sr = st.clientWidth / st.clientHeight;
+        let w = x1 - x0, h = w * sr * AH / AW;
+        if (h > 0.94) { h = 0.94; w = h * AW / AH / sr; }
+        pts = rect(cx, cy, w, h);
+      },
+      center: () => { const [x0, y0, x1, y1] = box(), dx = 0.5 - (x0 + x1) / 2, dy = 0.5 - (y0 + y1) / 2; pts.forEach(p => { p[0] += dx; p[1] += dy; }); },
+      in: () => scale(1.1), out: () => scale(1 / 1.1)
+    };
+    function scale(f) { const cx = pts.reduce((a, p) => a + p[0], 0) / 4, cy = pts.reduce((a, p) => a + p[1], 0) / 4; pts.forEach(p => { p[0] = cx + (p[0] - cx) * f; p[1] = cy + (p[1] - cy) * f; }); }
+    document.querySelectorAll("[data-mk]").forEach(b => b.addEventListener("click", () => { acts[b.dataset.mk](); layout(); }));
+    document.getElementById("mkReset").addEventListener("click", () => { pts = DEF.map(p => p.slice()); layout(); });
+    paintArt(); setAsk(); layout();
+    window.addEventListener("resize", layout);
+    window.addEventListener("hashchange", () => requestAnimationFrame(layout));
+    if ("ResizeObserver" in window) new ResizeObserver(layout).observe(st);
+  }
 
 })();
 </script>
